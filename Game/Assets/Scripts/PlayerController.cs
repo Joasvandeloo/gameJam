@@ -1,7 +1,10 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
+using TMPro;
+using System.Collections.Generic;
 
-public class PlayerMovement : MonoBehaviour
+public class PlayerController : MonoBehaviour
 {
     public Vector2 moveInput;
     public float moveSpeed;
@@ -26,22 +29,17 @@ public class PlayerMovement : MonoBehaviour
         
     }
 
+    public void OnSwing(InputAction.CallbackContext ctx)
+    {
+        moveInput = ctx.ReadValue<Vector2>();
+    }
+
     public void OnShoot(InputAction.CallbackContext ctx)
     {
-        if (ctx.started)
+        if (ctx.performed)
         {
             GameObject Bullet = Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
-            Debug.Log("I shoot");
-        }
-
-        else if (ctx.performed)
-        {
             Debug.Log("I shot");
-        }
-
-        else if (ctx.canceled)
-        {
-            Debug.Log("I no shooty no more");
         }
     }
 }
