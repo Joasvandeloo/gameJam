@@ -146,8 +146,6 @@ public class PlayerController : MonoBehaviour
         webLine.enabled = true;
 
         swinging = true;
-
-        Debug.Log("Attached to " + anchor.name);
     }
 
     void StopSwing()
@@ -165,7 +163,6 @@ public class PlayerController : MonoBehaviour
 
         playerRB.linearVelocity = velocity;
 
-        Debug.Log("Released web");
     }
 
     Transform FindAnchor()
