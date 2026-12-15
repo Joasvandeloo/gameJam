@@ -4,10 +4,10 @@ using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
-    public float moveSpeed = 5f;
-    public float launchForce = 3f;
+    public float moveSpeed = 15f;
+    public float launchForce = 300f;
     public float swingRange = 20f;
-    public float maxFallSpeed = 2f;
+    public float maxFallSpeed = 10f;
     public float aimRadius = 2f;
 
 
@@ -63,7 +63,7 @@ public class PlayerController : MonoBehaviour
         }
 
         // Als je space drukt
-        if (Keyboard.current.spaceKey.isPressed)
+        if (Keyboard.current.spaceKey.isPressed || Mouse.current.rightButton.isPressed)
         {
             if (!swinging)
             {
