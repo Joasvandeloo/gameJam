@@ -1,61 +1,46 @@
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using System.Collections;
-using Unity.VisualScripting;
+
 public class SceneFader : MonoBehaviour
-
 {
-    public Image image;
+    public CanvasGroup fade;
+    public float speed = 2f;
 
+    void Start()
+    {
+        StartCoroutine(FadeIn());
+    }
 
-    private void Start()
+    public void PlayGame()
     {
         StartCoroutine(FadeOut());
     }
 
-    public void FadeAndLoad(string sceneName, float duration)
-    {
-        StartCoroutine(Fader(sceneName, duration));
-    }
-
-    IEnumerator Fader(string sceneName, float duration)
-    {
-        float t = 0;
-        Color c = image.color;
-        while (t < duration)
-        {
-            t += Time.deltaTime;
-            c.a = t / duration;
-            image.color = c;
-            yield return null;
-        }
-
-        SceneManager.LoadScene(sceneName);
-    }
-
     IEnumerator FadeOut()
     {
-        float t = 0;
-        Color c = image.color;
-        while (t < 1)
+        fade.blocksRaycasts = true;
+
+        while (fade.alpha < 1)
         {
-            t += Time.deltaTime;
-            c.a = 1f - (t / 1f);
-            image.color = c;
+            fade.alpha += Time.deltaTime * speed;
             yield return null;
         }
+
+        SceneManager.LoadScene("SampleScene");
     }
 
-    private void Update()
+    IEnumerator FadeIn()
     {
-        if(Input.GetKeyDown(KeyCode.A))
+        fade.alpha = 1;
+        fade.blocksRaycasts = true;
+
+        while (fade.alpha > 0)
         {
-            FadeAndLoad("Main Menu", 1);
+            fade.alpha -= Time.deltaTime * speed;
+            yield return null;
         }
-        if (Input.GetKeyDown(KeyCode.B))
-        {
-            FadeAndLoad("SampleScene", 2);
-        }
+
+        fade.blocksRaycasts = false;
     }
 }
