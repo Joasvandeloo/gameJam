@@ -1,27 +1,33 @@
+
 using UnityEngine;
 
 public class BulletBehaviour : MonoBehaviour
 {
-    public PlayerController PlayerController;
-
-    public float bulletSpeed;
+    public float bulletSpeed = 25f;
     public Rigidbody2D bulletRB;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        bulletRB.linearVelocity = transform.up * bulletSpeed;
+        bulletRB.gravityScale = 0;
+
+        bulletRB.linearVelocity =
+            transform.up * bulletSpeed;
+
         Destroy(gameObject, 3f);
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-
-        if (collision.gameObject.GetComponent<DamageBehaviour>() != null)
+        if (collision.transform.root.CompareTag("Player"))
         {
-            collision.gameObject.GetComponent<DamageBehaviour>().TakeDamage();
-            Debug.Log(collision.gameObject.name + " Health: " + collision.gameObject.GetComponent<DamageBehaviour>().health);
+            return;
         }
+
+        if (collision.GetComponent<DamageBehaviour>() != null)
+        {
+            collision.GetComponent<DamageBehaviour>().TakeDamage();
+        }
+
         Destroy(gameObject);
     }
 }
